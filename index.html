@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>时序雅韵 · 二十四节气数字画卷</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 四季宋画背景层 -->
+  <div class="art-stage" aria-hidden="true">
+    <div id="art-spring" class="art-layer active" data-season="spring"></div>
+    <div id="art-summer" class="art-layer" data-season="summer"></div>
+    <div id="art-autumn" class="art-layer" data-season="autumn"></div>
+    <div id="art-winter" class="art-layer" data-season="winter"></div>
+  </div>
+  <div class="art-gradient" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- 宣纸画框装饰线 -->
+  <div class="scroll-frame" aria-hidden="true">
+    <span class="frame-corner tl"></span>
+    <span class="frame-corner tr"></span>
+    <span class="frame-corner bl"></span>
+    <span class="frame-corner br"></span>
+  </div>
+
+  <!-- 开卷序幕 -->
+  <section id="opening-curtain" class="opening-curtain" aria-label="开卷序幕">
+    <div class="curtain-inner">
+      <div class="curtain-eyebrow">中国传统时间美学 · 二十四节气数字画卷</div>
+      <h1 class="curtain-title">
+        <span>时序雅韵</span>
+        <span class="seal-badge solid tall">节气</span>
+      </h1>
+      <p class="curtain-subtitle">四时有序 · 物候成诗</p>
+      <div class="curtain-meta">
+        <span class="meta-pill">四季宋画长卷</span>
+        <span class="meta-pill">二十四候声景</span>
+        <span class="meta-pill">传统矿物色谱</span>
+        <span class="meta-pill">雅笺题赠典藏</span>
+      </div>
+      <button id="curtain-enter-btn" type="button" class="curtain-enter-btn">
+        <span>展卷入画</span>
+      </button>
+      <p class="curtain-hint">静心展卷 · 聆听四时风物与东方意韵</p>
+    </div>
+  </section>
+
+  <!-- 主展陈界面 -->
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="seal-badge solid">雅韵</span>
+        <div>
+          <div class="brand-title">时序雅韵</div>
+          <div class="brand-sub">二十四节气数字画卷</div>
+        </div>
+      </div>
+
+      <nav class="season-pills" aria-label="四季快速切换">
+        <button type="button" class="season-pill active" data-season="spring">春</button>
+        <button type="button" class="season-pill" data-season="summer">夏</button>
+        <button type="button" class="season-pill" data-season="autumn">秋</button>
+        <button type="button" class="season-pill" data-season="winter">冬</button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-audio" type="button" class="nav-btn">聆音：关</button>
+        <button id="btn-tour" type="button" class="nav-btn">自动漫游</button>
+        <button id="btn-studio" type="button" class="nav-btn primary-seal">雅笺题赠</button>
+      </div>
+    </header>
+
+    <main class="stage-main">
+      <section id="editorial-panel" class="editorial-panel" aria-live="polite">
+        <div class="term-hero">
+          <div class="vertical-title-wrap">
+            <h2 id="term-title" class="term-title-vertical">惊蛰</h2>
+            <div class="term-side-meta">
+              <span id="term-season-seal" class="seal-badge tall">春令</span>
+              <span id="term-pinyin" class="term-pinyin-vert">Jīng Zhé</span>
+            </div>
+          </div>
+
+          <div class="hero-details">
+            <div class="astro-badges">
+              <span class="astro-badge">时序 <strong id="term-seq">03 / 24</strong></span>
+              <span class="astro-badge">公历 <strong id="term-date">3月5日–7日</strong></span>
+              <span class="astro-badge">黄经 <strong id="term-longitude">345°</strong></span>
+            </div>
+
+            <div class="poem-card">
+              <div id="poem-lines" class="poem-lines"></div>
+              <div id="poem-source" class="poem-source"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="phenology-row" class="phenology-row"></div>
+
+        <div class="culture-card">
+          <div class="culture-tabs">
+            <button type="button" class="culture-tab active" data-tab="folklore">民俗与非遗</button>
+            <button type="button" class="culture-tab" data-tab="wellness">时令起居</button>
+          </div>
+          <p id="culture-body" class="culture-body"></p>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-heading">
+            <span>节气传统色谱</span>
+            <span>点击色卡复制色值</span>
+          </div>
+          <div id="palette-swatches" class="palette-swatches"></div>
+        </div>
+
+        <div class="editorial-actions">
+          <button id="stage-open-studio" type="button" class="stage-cta-btn primary">✦ 题赠此候画笺</button>
+          <button id="stage-play-sound" type="button" class="stage-cta-btn">♪ 聆听此候声景</button>
+        </div>
+      </section>
+
+      <aside class="artwork-caption">
+        <div id="artwork-caption-title" class="artwork-caption-title">春 · 青绿山水与春花</div>
+        <div id="artwork-caption-sub" class="artwork-caption-sub">此候声景 · 远雷初动 · 仓庚清啼</div>
+      </aside>
+    </main>
+
+    <footer class="term-ribbon-wrap" aria-label="二十四节气星轨时间轴">
+      <button id="ribbon-prev" type="button" class="ribbon-arrow" aria-label="上一节气">‹</button>
+      <div id="term-ribbon" class="term-ribbon"></div>
+      <button id="ribbon-next" type="button" class="ribbon-arrow" aria-label="下一节气">›</button>
+    </footer>
+  </div>
+
+  <!-- 抽屉遮罩 -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <!-- 雅笺题赠抽屉 -->
+  <aside id="studio-drawer" class="drawer" aria-label="雅笺题赠">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span class="seal-badge solid">题赠</span>
+        <div>
+          <h3 class="drawer-title">雅笺题赠</h3>
+          <div id="studio-term-label" class="drawer-sub">当前节气：惊蛰 · 太阳黄经 345°</div>
+        </div>
+      </div>
+      <button id="studio-close" type="button" class="drawer-close" aria-label="关闭画笺">×</button>
+    </div>
+
+    <div class="studio-body">
+      <div class="studio-controls">
+        <div class="field-group">
+          <span class="field-label">心境与寄语</span>
+          <div id="studio-mood-chips" class="chip-grid"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">诗词体裁</span>
+          <div id="studio-style-chips" class="chip-grid"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="studio-keyword">入诗意象（选填）</label>
+          <input id="studio-keyword" class="studio-input" type="text" maxlength="10" placeholder="例如：长安、清茶、新雨、少年" />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="studio-signature">画笺落款</label>
+            <input id="studio-signature" class="studio-input" type="text" maxlength="8" value="清风砚主" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="studio-seal-text">朱文印章（2–4字）</label>
+            <input id="studio-seal-text" class="studio-input" type="text" maxlength="4" value="时序雅韵" />
+          </div>
+        </div>
+
+        <div class="studio-btn-row">
+          <button id="studio-generate-btn" type="button" class="studio-btn generate">拟句题诗</button>
+          <button id="studio-export-btn" type="button" class="studio-btn export">典藏画笺 PNG</button>
+        </div>
+
+        <div class="poem-output-box">
+          <p id="studio-poem-text" class="poem-output-text"></p>
+          <div id="studio-poem-meta" class="poem-output-meta"></div>
+        </div>
+
+        <div class="phenology-note-card">
+          <div class="phenology-note-title">物候小笺</div>
+          <div id="studio-phenology-note" class="phenology-note-body"></div>
+        </div>
+      </div>
+
+      <div class="studio-preview">
+        <div class="canvas-frame">
+          <canvas id="postcard-canvas" width="1080" height="1620"></canvas>
+        </div>
+        <div class="preview-hint">画笺尺寸 1080 × 1620 · 宣纸裱框 · 宜作明信片与壁纸典藏</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 经典脚本按序加载，双击即可离线鉴赏 -->
+  <script src="js/solar-terms-data.js"></script>
+  <script src="js/art-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ai-studio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
